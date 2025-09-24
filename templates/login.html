@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Đăng nhập</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="box">
+    <h2>Đăng nhập</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="messages">
+        {% for category, msg in messages %}
+          <div class="msg {{ category }}">{{ msg }}</div>
+        {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" action="/login">
+      <label>Tên đăng nhập</label>
+      <input type="text" name="username" required autofocus>
+
+      <label>Mật khẩu</label>
+      <input type="password" name="password" required>
+
+      <button type="submit">Đăng nhập</button>
+    </form>
+  </div>
+</body>
+</html>
